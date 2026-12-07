@@ -1,0 +1,42 @@
+{
+  "name": "dsh-quark-connect",
+  "version": "0.2.0",
+  "description": "Serve Quark Kbot as a loopback OpenAI-compatible endpoint and register it with the harness as an LLM provider",
+  "type": "module",
+  "main": "lib/index.js",
+  "exports": {
+    ".": "./lib/index.js",
+    "./cdp": "./lib/cdp.js",
+    "./kbot": "./lib/kbot.js",
+    "./provider": "./lib/provider.js",
+    "./shim": "./lib/shim.js",
+    "./quark-launch": "./lib/quark-launch.js",
+    "./package.json": "./package.json"
+  },
+  "bin": {
+    "quark-relay": "scripts/relay.mjs"
+  },
+  "files": [
+    "lib",
+    "scripts",
+    "cordis.patch.yml",
+    "README.md"
+  ],
+  "engines": {
+    "node": "^22.19.0 || >=24.0.0"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "peerDependencies": {
+    "@deepseek-ai/dsh-llm": "0.2.0-rc.2",
+    "@deepseek-ai/schemastery": "^3.18.4"
+  },
+  "peerDependenciesMeta": {
+    "@deepseek-ai/dsh-llm": { "optional": false },
+    "@deepseek-ai/schemastery": { "optional": true }
+  },
+  "license": "MIT"
+}
